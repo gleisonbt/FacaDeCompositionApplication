@@ -21,7 +21,7 @@ Thumbs.db
 # Database and credentials
 *.sqlite
 *.db
-*.sql
+#*.sql
 
 # VSCode settings
 .vscode/
