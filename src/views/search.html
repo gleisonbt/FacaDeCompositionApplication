@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar Prestador ou Serviço</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .container { max-width: 400px; margin: auto; }
+    input[type="text"] { width: 80%; padding: 8px; }
+    button { padding: 8px 16px; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Buscar Prestador ou Serviço</h2>
+    <input type="text" id="searchInput" placeholder="Digite o nome..." />
+    <button onclick="procurar()">Procurar</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    async function procurar() {
+      const query = document.getElementById('searchInput').value;
+      try {
+        const response = await fetch(`/prestador/search?query=${encodeURIComponent(query)}`);
+        if (response.ok) {
+          const data = await response.json();
+          document.getElementById('result').innerText = JSON.stringify(data, null, 2);
+        } else {
+          document.getElementById('result').innerText = 'Erro ao buscar resultados.';
+        }
+      } catch (e) {
+        document.getElementById('result').innerText = 'Erro de conexão com o servidor.';
+      }
+    }
+  </script>
+</body>
+</html>

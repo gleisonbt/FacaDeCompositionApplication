@@ -1,0 +1,35 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Environment files
+.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database and credentials
+*.sqlite
+*.db
+*.sql
+
+# VSCode settings
+.vscode/
+
+# PlantUML generated images
+*.png
+!documentation/modelagemDominio.png
+
+# Misc
+coverage/
+.idea/

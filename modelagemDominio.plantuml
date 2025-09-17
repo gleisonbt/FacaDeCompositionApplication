@@ -1,0 +1,64 @@
+
+@startuml
+class Card {
+  +nome: string
+}
+
+class Prestador {
+  +id: number
+  +nome: string
+  +cnpj: string
+  +endereco: string
+  +servicos: Servico[]
+}
+
+class Servico {
+  +id: number
+  +nome: string
+  +prestador: Prestador
+}
+
+interface ISearch {
+  +search(query: string): Promise<Card[]>
+}
+
+class Search {
+  -searchers: ISearch[]
+  +search(query: string): Promise<Card[]>
+}
+
+class SearchByPrestadorName {
+  -repository: PrestadorRepository
+  +search(query: string): Promise<Card[]>
+}
+
+class SearchByServiceName {
+  -repository: PrestadorRepository
+  +search(query: string): Promise<Card[]>
+}
+
+class PrestadorCardAdapter {
+  +static toCard(prestador: Prestador): Card
+}
+
+interface IPrestadorRepository {
+  +findByPrestadorName(nome: string): Promise<Prestador[]>
+  +findByServiceName(serviceName: string): Promise<Prestador[]>
+}
+
+class PrestadorRepository {
+}
+
+Prestador o-- "*" Servico
+ISearch <|.. Search
+ISearch <|.. SearchByPrestadorName
+ISearch <|.. SearchByServiceName
+Search o-- "*" ISearch
+PrestadorRepository ..|> IPrestadorRepository
+SearchByPrestadorName --> IPrestadorRepository
+SearchByServiceName --> IPrestadorRepository
+SearchByPrestadorName ..> PrestadorCardAdapter
+SearchByServiceName ..> PrestadorCardAdapter
+PrestadorCardAdapter ..> Prestador : recebe
+PrestadorCardAdapter ..> Card : devolve
+@enduml
